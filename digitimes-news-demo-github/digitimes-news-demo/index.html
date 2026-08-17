@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DIGITIMES News Homepage Demo</title>
+<style>
+:root{
+  --orange:#FF9600;
+  --black:#000000;
+  --dark:#323232;
+  --white:#FFFFFF;
+  --paper:#F7F7F5;
+  --line:#E5E5E2;
+  --muted:#777777;
+  --soft-orange:#FFF1DE;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--black);
+  background:var(--white);
+  font-family:"Satoshi","Noto Sans TC","PingFang TC","Microsoft JhengHei",Arial,sans-serif;
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.container{width:min(1440px,calc(100% - 48px));margin:auto}
+.utility{
+  background:var(--black);
+  color:#d5d5d5;
+  font-size:12px;
+}
+.utility .container{
+  min-height:34px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+.utility a:hover{color:var(--white)}
+.utility-right{display:flex;gap:20px;align-items:center}
+.utility .define{letter-spacing:.14em;color:var(--white);font-weight:700}
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.97);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.mainnav{height:76px;display:flex;align-items:center;gap:34px}
+.logo{
+  font-weight:900;
+  letter-spacing:-1.6px;
+  font-size:30px;
+  line-height:1;
+}
+.logo:before{
+  content:"";
+  display:inline-block;
+  width:7px;height:29px;
+  background:var(--orange);
+  margin-right:10px;
+  vertical-align:-4px;
+}
+.navlinks{display:flex;align-items:center;gap:8px;flex:1}
+.navitem{
+  border:0;background:transparent;
+  padding:27px 14px 24px;
+  font-weight:700;font-size:15px;
+  cursor:pointer;border-bottom:3px solid transparent;
+}
+.navitem.active,.navitem:hover{color:#A85D00;border-bottom-color:var(--orange)}
+.navtools{display:flex;align-items:center;gap:9px}
+.tool{
+  border:1px solid var(--line);
+  background:var(--white);
+  border-radius:999px;
+  padding:9px 12px;
+  cursor:pointer;font-size:13px;
+}
+.tool.primary{background:var(--orange);border-color:var(--orange);font-weight:800;color:#111}
+.mega{
+  display:none;
+  position:absolute;left:0;right:0;top:76px;
+  background:var(--white);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 18px 40px rgba(0,0,0,.08)
+}
+.mega.open{display:block}
+.mega-inner{padding:28px 0;display:grid;grid-template-columns:200px 1fr;gap:34px}
+.mega-copy h3{font-size:25px;margin:0 0 8px}
+.mega-copy p{font-size:13px;line-height:1.55;color:var(--muted);margin:0}
+.mega-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.mega-col h4{margin:0 0 10px;font-size:14px;border-bottom:2px solid var(--orange);padding-bottom:8px}
+.mega-col a{display:block;font-size:13px;color:#4e4e4e;padding:5px 0}
+.mega-col a:hover{color:#A85D00}
+
+.topicbar{
+  border-bottom:1px solid var(--line);
+  background:#fafafa;
+}
+.topicbar .container{display:flex;align-items:center;gap:20px;height:42px;overflow:auto}
+.topicbar strong{color:#9b5500;font-size:12px;white-space:nowrap}
+.topicbar a{font-size:13px;white-space:nowrap;color:#3e3e3e}
+.topicbar a:hover{color:#A85D00}
+
+.realtime{
+  background:var(--dark);color:var(--white);margin-top:20px;
+}
+.realtime .container{min-height:43px;display:flex;align-items:center;gap:18px}
+.rt-label{background:var(--orange);color:#111;font-weight:900;font-size:12px;padding:14px 16px;margin-left:-1px}
+.rt-title{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rt-time{font-size:11px;color:#bebebe;margin-left:auto;white-space:nowrap}
+
+main{padding-bottom:70px}
+.hero-grid{
+  display:grid;grid-template-columns:1.5fr .75fr .75fr;gap:18px;margin-top:24px;
+  border-bottom:1px solid var(--line);padding-bottom:28px;
+}
+.story-image{
+  min-height:250px;
+  border-radius:2px;
+  background:
+    radial-gradient(circle at 72% 30%,rgba(255,150,0,.6),transparent 22%),
+    linear-gradient(135deg,#0c0c0c 5%,#252525 52%,#754a15 100%);
+  position:relative;overflow:hidden;
+}
+.story-image:before{
+  content:"";
+  position:absolute;inset:0;
+  background:
+   repeating-linear-gradient(90deg,transparent 0 48px,rgba(255,255,255,.05) 49px 50px),
+   repeating-linear-gradient(0deg,transparent 0 48px,rgba(255,255,255,.04) 49px 50px);
+}
+.story-image.small{min-height:145px}
+.story-image.blue{
+  background:
+    radial-gradient(circle at 30% 30%,rgba(27,122,255,.85),transparent 24%),
+    linear-gradient(135deg,#07111c,#13375d 48%,#090909);
+}
+.story-image.silver{
+  background:
+    radial-gradient(circle at 68% 35%,rgba(210,210,210,.7),transparent 18%),
+    linear-gradient(135deg,#141414,#5e5e5e 55%,#171717);
+}
+.image-tag{position:absolute;bottom:12px;left:13px;color:#fff;font-size:11px;font-weight:900;letter-spacing:.08em}
+.category{
+  margin-top:13px;color:#A45A00;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em
+}
+.lead h1{font-size:34px;line-height:1.15;letter-spacing:-.8px;margin:7px 0 9px}
+.lead p{font-size:15px;color:#565656;line-height:1.55;margin:0}
+.meta{font-size:11px;color:#919191;margin-top:10px}
+.side-lead h2{font-size:20px;line-height:1.23;margin:7px 0}
+.side-lead + .side-lead{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+.side-lead p{font-size:13px;color:#666;line-height:1.45;margin:0}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:34px;margin-top:30px}
+.section{border-top:4px solid var(--black);padding-top:13px;margin-bottom:38px}
+.section.orange{border-top-color:var(--orange)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:15px}
+.section-head h2{margin:0;font-size:23px}
+.section-head a,.section-head button{font-size:12px;color:#A45A00;font-weight:800;border:0;background:transparent;cursor:pointer}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:1px solid var(--line);background:white;border-radius:999px;padding:7px 11px;font-size:12px;cursor:pointer}
+.tab.active{background:var(--black);color:white;border-color:var(--black)}
+.news-list{display:grid}
+.news-row{
+  display:grid;grid-template-columns:165px 1fr;gap:18px;
+  padding:17px 0;border-top:1px solid var(--line)
+}
+.news-row:first-child{border-top:0;padding-top:0}
+.thumb{
+  min-height:102px;
+  background:linear-gradient(135deg,#191919,#666);
+  position:relative
+}
+.thumb.orange{background:linear-gradient(135deg,#3a270c,#ff9600)}
+.thumb.blue{background:linear-gradient(135deg,#06111e,#1478df)}
+.thumb.gray{background:linear-gradient(135deg,#171717,#888)}
+.news-row .category{margin-top:0}
+.news-row h3{font-size:18px;line-height:1.28;margin:5px 0 7px}
+.news-row p{font-size:13px;line-height:1.45;color:#686868;margin:0}
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.feature-card{border:1px solid var(--line);padding:15px}
+.feature-card h3{font-size:17px;line-height:1.3;margin:8px 0}
+.feature-label{display:inline-block;background:var(--orange);padding:5px 7px;font-size:10px;font-weight:900}
+.region-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.region{background:#f4f4f2;padding:16px;min-height:115px;border-top:3px solid var(--dark);cursor:pointer}
+.region:hover{border-top-color:var(--orange)}
+.region h3{font-size:16px;margin:0 0 8px}
+.region p{font-size:12px;line-height:1.4;color:#666;margin:0}
+
+.sidebar .section{margin-bottom:30px}
+.rank{display:grid;grid-template-columns:31px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.rank:first-of-type{border-top:0}
+.rank .num{font-size:25px;color:#c4c4c4;font-weight:300}
+.rank:nth-of-type(2) .num{color:var(--orange)}
+.rank h4{font-size:14px;line-height:1.35;margin:0}
+.trending-card{background:var(--black);color:white;padding:20px}
+.trending-card h3{margin:0 0 15px;font-size:18px}
+.trendtag{display:inline-block;border:1px solid #555;padding:7px 9px;margin:4px 4px 4px 0;font-size:12px}
+.trendtag:hover{background:var(--orange);color:#111;border-color:var(--orange)}
+.insight{
+  background:linear-gradient(135deg,#171717,#323232);
+  color:#fff;padding:19px;margin-top:12px;border-left:5px solid var(--orange)
+}
+.insight .eyebrow{color:#ffb13a;font-size:10px;font-weight:900;letter-spacing:.1em}
+.insight h3{font-size:18px;line-height:1.3;margin:8px 0}
+.insight p{font-size:12px;line-height:1.55;color:#cfcfcf}
+
+.research-strip{
+  background:#111;color:white;padding:27px;margin-top:32px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px
+}
+.research-strip h2{font-size:24px;margin:0}
+.report-card{border-left:1px solid #444;padding-left:18px}
+.report-card span{color:#ffad33;font-size:10px;font-weight:900}
+.report-card h3{font-size:16px;line-height:1.35;margin:7px 0}
+.report-card a{font-size:11px;color:#e7e7e7}
+
+.data-strip{
+  margin-top:20px;border:1px solid var(--line);display:grid;grid-template-columns:1.2fr repeat(3,1fr)
+}
+.data-intro{padding:23px;background:#fff6e8;border-right:1px solid var(--line)}
+.data-intro small{color:#A45A00;font-weight:900}
+.data-intro h2{margin:5px 0;font-size:23px}
+.data-intro p{font-size:12px;color:#666;line-height:1.5}
+.metric{padding:23px;border-right:1px solid var(--line)}
+.metric:last-child{border-right:0}
+.metric label{display:block;font-size:11px;color:#777}
+.metric b{display:block;font-size:25px;margin-top:8px}
+.metric .up{color:#A45A00;font-size:12px;margin-top:5px}
+
+footer{background:var(--black);color:#cfcfcf;padding:38px 0;margin-top:60px}
+.footer-grid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:30px}
+footer .logo{color:white}
+footer h4{color:white;font-size:13px;margin:0 0 10px}
+footer a{display:block;font-size:12px;padding:4px 0}
+footer p{font-size:12px;line-height:1.5;color:#8d8d8d}
+.copy{border-top:1px solid #2c2c2c;margin-top:28px;padding-top:15px;font-size:11px;color:#777}
+
+@media(max-width:1050px){
+  .navlinks{display:none}
+  .hero-grid{grid-template-columns:1.2fr .8fr}
+  .hero-grid>div:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .layout{grid-template-columns:1fr}
+  .sidebar{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .research-strip{grid-template-columns:1fr}
+  .report-card{border-left:0;border-top:1px solid #444;padding:15px 0 0}
+}
+@media(max-width:720px){
+ .container{width:min(100% - 28px,1440px)}
+ .utility-right{display:none}.navtools .tool:not(.primary){display:none}
+ .hero-grid{grid-template-columns:1fr}.hero-grid>div:last-child{grid-template-columns:1fr}
+ .lead h1{font-size:28px}.news-row{grid-template-columns:110px 1fr}
+ .feature-grid,.region-grid,.sidebar,.data-strip,.footer-grid{grid-template-columns:1fr}
+ .data-intro,.metric{border-right:0;border-bottom:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<div class="utility">
+  <div class="container">
+    <div class="define">DIGITIMES · DEFINE CLARITY</div>
+    <div class="utility-right">
+      <a href="#">Tomorrow's Headlines</a><a href="#">Newsletter</a><a href="#">About</a><a href="#">中文</a>
+    </div>
+  </div>
+</div>
+
+<header id="header">
+  <div class="container mainnav">
+    <a class="logo" href="https://www.digitimes.com/" target="_blank">DIGITIMES</a>
+    <nav class="navlinks">
+      <button class="navitem active" data-menu="news">News</button>
+      <button class="navitem" data-menu="reports">Reports</button>
+      <button class="navitem" data-menu="data">Data</button>
+      <button class="navitem" data-menu="events">Events</button>
+      <button class="navitem" data-menu="services">Services</button>
+    </nav>
+    <div class="navtools">
+      <button class="tool" id="searchBtn">Search</button>
+      <button class="tool primary">Subscribe</button>
+      <button class="tool">Sign In</button>
+    </div>
+  </div>
+
+  <div class="mega" id="mega">
+    <div class="container mega-inner">
+      <div class="mega-copy"><h3 id="megaTitle">News</h3><p id="megaDesc"></p></div>
+      <div class="mega-grid" id="megaGrid"></div>
+    </div>
+  </div>
+</header>
+
+<div class="topicbar">
+  <div class="container">
+    <strong>TRENDING</strong>
+    <a href="#">AI Infrastructure</a><a href="#">HBM</a><a href="#">CPO</a><a href="#">TSMC</a><a href="#">Physical AI</a><a href="#">Advanced Packaging</a>
+  </div>
+</div>
+
+<div class="realtime">
+  <div class="container">
+    <div class="rt-label">REALTIME</div>
+    <a class="rt-title" href="https://www.digitimes.com/" target="_blank">China silicon wafer makers expand 12-inch capacity and consolidate mature-node operations</a>
+    <div class="rt-time">Latest update</div>
+  </div>
+</div>
+
+<main class="container">
+  <section class="hero-grid">
+    <article class="lead">
+      <div class="story-image"><span class="image-tag">AI & SEMICONDUCTORS</span></div>
+      <div class="category">Semiconductor</div>
+      <h1>TSMC revenue momentum underscores the scale of the AI infrastructure cycle</h1>
+      <p>A redesigned lead story module gives the most important supply-chain development clear editorial priority, with related analysis and data one click away.</p>
+      <div class="meta">DIGITIMES · Aug 2026</div>
+    </article>
+
+    <div>
+      <article class="side-lead">
+        <div class="story-image small blue"><span class="image-tag">AI NETWORKING</span></div>
+        <div class="category">Server / HPC</div>
+        <h2>Nvidia says networking is becoming the core of AI computing</h2>
+        <div class="meta">Interview · Latest</div>
+      </article>
+      <article class="side-lead">
+        <div class="category">Semiconductor</div>
+        <h2>Samsung HBM4 yield race intensifies as memory demand stays tight</h2>
+        <p>Memory suppliers continue to prioritize high-value AI products.</p>
+        <div class="meta">Latest Stories</div>
+      </article>
+    </div>
+
+    <div>
+      <article class="side-lead">
+        <div class="story-image small silver"><span class="image-tag">SPACE / COMMUNICATION</span></div>
+        <div class="category">Space / Communication</div>
+        <h2>Satellite broadband competition pushes newcomers toward niche markets</h2>
+        <div class="meta">Industry News</div>
+      </article>
+      <article class="side-lead">
+        <div class="category">Physical AI</div>
+        <h2>Unitree eyes embodied AI expansion as robotics moves toward deployment</h2>
+        <p>Physical AI becomes a dedicated editorial category in the proposed navigation.</p>
+        <div class="meta">Editor Picks</div>
+      </article>
+    </div>
+  </section>
+
+  <div class="layout">
+    <div>
+      <section class="section" id="latest">
+        <div class="section-head"><h2>Latest Stories</h2><a href="https://www.digitimes.com/calendar.php?d=7d" target="_blank">View 7 days news →</a></div>
+        <div class="tabs" id="newsTabs">
+          <button class="tab active" data-filter="all">All</button>
+          <button class="tab" data-filter="semiconductor">Semiconductor</button>
+          <button class="tab" data-filter="server">Server/HPC</button>
+          <button class="tab" data-filter="personal">Personal Compute</button>
+          <button class="tab" data-filter="physical">Physical AI</button>
+          <button class="tab" data-filter="space">Space/Communication</button>
+        </div>
+        <div class="news-list" id="newsList">
+          <article class="news-row" data-cat="semiconductor">
+            <div class="thumb orange"></div><div><div class="category">Semiconductor</div><h3>FCC tech controls extend upstream to chips, optical transceivers and supply-chain origins</h3><p>Policy changes are increasingly reaching deeper into the electronics supply chain.</p><div class="meta">Aug 10 · DIGITIMES</div></div>
+          </article>
+          <article class="news-row" data-cat="server">
+            <div class="thumb blue"></div><div><div class="category">Server / HPC</div><h3>AI infrastructure race spans HBM, DRAM, optical transceivers and next-gen packaging</h3><p>Weekly roundup connects component shortages, platform shifts and capex signals.</p><div class="meta">Weekly Roundup</div></div>
+          </article>
+          <article class="news-row" data-cat="personal">
+            <div class="thumb gray"></div><div><div class="category">Personal Compute</div><h3>Google readies next Pixel lineup as AI-device differentiation becomes harder</h3><p>Device makers are balancing premium AI features with market demand and memory costs.</p><div class="meta">Latest Stories</div></div>
+          </article>
+          <article class="news-row" data-cat="physical">
+            <div class="thumb orange"></div><div><div class="category">Physical AI</div><h3>What the DeepSeek–Unitree tie-up reveals about China's hard-tech financing</h3><p>A financing story becomes a wider signal for embodied AI and robotics investment.</p><div class="meta">Column / Insight</div></div>
+          </article>
+          <article class="news-row" data-cat="space">
+            <div class="thumb blue"></div><div><div class="category">Space / Communication</div><h3>SpaceX growth deepens demand links across satellite, solar and semiconductor supply chains</h3><p>The proposed category groups communications and space-sector supply-chain coverage.</p><div class="meta">Industry News</div></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section orange">
+        <div class="section-head"><h2>Features</h2><button>More Features →</button></div>
+        <div class="feature-grid">
+          <article class="feature-card"><span class="feature-label">WEEKLY ROUNDUP</span><h3>AI infrastructure race: the five signals that mattered this week</h3><p class="meta">Weekly Roundup · Semiconductor / Server</p></article>
+          <article class="feature-card"><span class="feature-label">INTERVIEW</span><h3>Nvidia: Taiwan is evolving from manufacturing base to engineering partner</h3><p class="meta">Interviews · Asia</p></article>
+          <article class="feature-card"><span class="feature-label">COLUMN</span><h3>What hard-tech financing says about China's next AI deployment phase</h3><p class="meta">Columns · Physical AI</p></article>
+          <article class="feature-card"><span class="feature-label">INSIGHT</span><h3>Memory pricing is no longer a component story — it is becoming a platform constraint</h3><p class="meta">Insights · HBM / DRAM</p></article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>Regions</h2><button>Explore Regions →</button></div>
+        <div class="region-grid">
+          <div class="region"><h3>Korea</h3><p>Memory, foundry, displays, EV and platform competition.</p></div>
+          <div class="region"><h3>Japan</h3><p>Materials, equipment, semiconductors and industrial policy.</p></div>
+          <div class="region"><h3>Singapore</h3><p>Regional HQs, data centers and Southeast Asia investment.</p></div>
+          <div class="region"><h3>India</h3><p>Electronics manufacturing, semiconductors and digital infrastructure.</p></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="sidebar">
+      <section class="section orange">
+        <div class="section-head"><h2>Most Read</h2></div>
+        <div class="rank"><div class="num">01</div><h4>Memory capacity reportedly sold out as buyers lock in supply</h4></div>
+        <div class="rank"><div class="num">02</div><h4>Samsung and SK Hynix prioritize DDR5 as margins approach HBM levels</h4></div>
+        <div class="rank"><div class="num">03</div><h4>AI chip substrate supply becomes another infrastructure bottleneck</h4></div>
+        <div class="rank"><div class="num">04</div><h4>Advanced packaging materials see renewed pricing pressure</h4></div>
+        <div class="rank"><div class="num">05</div><h4>2027 memory expansion raises new cycle questions</h4></div>
+      </section>
+
+      <section class="trending-card">
+        <h3>Trending Topics</h3>
+        <a class="trendtag">AI</a><a class="trendtag">HBM</a><a class="trendtag">CPO</a><a class="trendtag">Robotics</a><a class="trendtag">TSMC</a><a class="trendtag">Advanced Packaging</a>
+      </section>
+
+      <section class="section orange" style="margin-top:30px">
+        <div class="section-head"><h2>Analyst Highlight</h2></div>
+        <div class="insight">
+          <div class="eyebrow">DATA + ANALYST</div>
+          <h3>AI server ODM revenue: momentum remains strong, but platform transition risk is rising</h3>
+          <p>Short-form analyst highlights bridge daily news with the Data product: what changed, why it matters, and what to watch next.</p>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="research-strip">
+    <div><div class="category" style="color:#ffad33;margin:0 0 7px">REPORTS</div><h2>Research that goes beyond the headline.</h2></div>
+    <article class="report-card"><span>SPECIAL REPORT</span><h3>Global smartphone AP industry, 2Q 2026: 2nm and memory costs reshape outlook</h3><a href="https://www.digitimes.com/reports/" target="_blank">View report →</a></article>
+    <article class="report-card"><span>FEATURED RESEARCH</span><h3>OSAT strategies diverge as advanced packaging capacity expands</h3><a href="https://www.digitimes.com/reports/" target="_blank">Explore research →</a></article>
+  </section>
+
+  <section class="data-strip">
+    <div class="data-intro"><small>DATA</small><h2>Signals behind the stories</h2><p>Charts, dashboards and analyst highlights turn reporting into decision intelligence.</p></div>
+    <div class="metric"><label>AI Server ODM Revenue</label><b>↑</b><div class="up">Momentum improving</div></div>
+    <div class="metric"><label>HBM Supply</label><b>Tight</b><div class="up">Watch capacity additions</div></div>
+    <div class="metric"><label>Advanced Packaging</label><b>High</b><div class="up">Demand signal</div></div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="logo">DIGITIMES</div><p>Decision Intelligence platform rooted at the core of the industry.<br>Define Clarity.</p></div>
+      <div><h4>Content</h4><a>News</a><a>Reports</a><a>Data</a><a>Events</a></div>
+      <div><h4>Company</h4><a>About DIGITIMES</a><a>Investor Relations</a><a>Sustainability / ESG</a><a>Contact</a></div>
+      <div><h4>Services</h4><a>Research Consulting</a><a>Data & API</a><a>Marketing Solutions</a><a>Event Solutions</a></div>
+    </div>
+    <div class="copy">Demo redesign concept · Brand palette: Branding Orange #FF9600 / Black #000000 / Dark Gray #323232 / White #FFFFFF</div>
+  </div>
+</footer>
+
+<script>
+const menus={
+ news:{desc:"Immediate industry intelligence organized around the way readers follow technology and supply chains.",cols:{
+  Overview:["Semiconductor","Server/HPC","Personal Compute","Physical AI","Space/Communication"],
+  Latest:["Breaking News","Latest Stories","Editor Picks"],
+  Features:["Weekly Roundup","Interviews","Columns","Insights"],
+  Regions:["Korea","Japan","Singapore","India"],
+  Trending:["AI","HBM","CPO","Robotics"]
+ }},
+ reports:{desc:"Deep research, analyst expertise and premium industry intelligence.",cols:{
+  Research:["Semiconductor","Server/HPC","Personal / Edge Compute","Physical AI","More Topics"],
+  Overview:["Latest Reports","Featured Research","Research Insights"],
+  "Special Reports":["Single Report","Report Sample","Chart Preview"],
+  Analysts:["Analyst Directory","Expertise","Latest Works","Analyst Insights"],
+  TechStats:["Industry Database","Stats Pages"]
+ }},
+ data:{desc:"Data products that connect charts, dashboards, analyst interpretation and decision signals.",cols:{
+  Overview:["Data Overview","Featured Charts","Latest Updates"],
+  Charts:["Market","Industry","Company","Macro"],
+  Dashboards:["Market Dashboard","Industry Dashboard","Company Dashboard","Supply Chain Dashboard"],
+  Insights:["Highlights","Analyst Columns","Chart Insights","Weekly Outlook"],
+  Signals:["Market Signals","Company Signals","Supply Chain Signals","Risk Signals"]
+ }},
+ events:{desc:"Forums, conferences, trade shows and replayable event intelligence.",cols:{
+  Upcoming:["Upcoming Events","Calendar"],"Featured Events":["Flagship Forums","DIGITIMES Events"],
+  Conferences:["Agenda","Speakers"],"Trade Shows":["COMPUTEX","SEMICON","CES"],Replays:["Video","Key Takeaways"]
+ }},
+ services:{desc:"Commercial solutions for companies that want research, data, marketing or event support.",cols:{
+  "Research Consulting":["Custom Research","Analyst Consulting"],"Data & API":["News Feed API","Data API","Integrations"],
+  "Marketing Solutions":["Content Marketing","EDM","Advertising"],"Event Solutions":["Event Services","Sponsorship"],
+  "Case Studies":["Success Cases","Client Stories"]
+ }}
+};
+const mega=document.getElementById("mega"),title=document.getElementById("megaTitle"),desc=document.getElementById("megaDesc"),grid=document.getElementById("megaGrid");
+function showMenu(key){
+ const m=menus[key];title.textContent=key[0].toUpperCase()+key.slice(1);desc.textContent=m.desc;grid.innerHTML="";
+ Object.entries(m.cols).forEach(([h,arr])=>{
+  let div=document.createElement("div");div.className="mega-col";div.innerHTML=`<h4>${h}</h4>${arr.map(x=>`<a href="#">${x}</a>`).join("")}`;grid.appendChild(div);
+ }); mega.classList.add("open");
+}
+document.querySelectorAll(".navitem").forEach(btn=>{
+ btn.addEventListener("mouseenter",()=>showMenu(btn.dataset.menu));
+ btn.addEventListener("click",()=>{document.querySelectorAll(".navitem").forEach(x=>x.classList.remove("active"));btn.classList.add("active");showMenu(btn.dataset.menu)});
+});
+document.getElementById("header").addEventListener("mouseleave",()=>mega.classList.remove("open"));
+
+document.querySelectorAll(".tab").forEach(tab=>{
+ tab.addEventListener("click",()=>{
+   document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));tab.classList.add("active");
+   const f=tab.dataset.filter;
+   document.querySelectorAll(".news-row").forEach(r=>r.style.display=(f==="all"||r.dataset.cat===f)?"grid":"none");
+ });
+});
+document.getElementById("searchBtn").addEventListener("click",()=>{
+ let q=prompt("Search DIGITIMES demo"); if(q) alert(`Demo search: ${q}`);
+});
+</script>
+</body>
+</html>
